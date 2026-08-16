@@ -1,179 +1,338 @@
-<!DOCTYPE html>
-<html lang="vi">
+<!doctype html>
+<html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Just Want Make You Happy</title>
+    <style>
+        :root {
+            --pink: #ffbfd6;
+            --soft: #fff7fb;
+            --dark: #0b1220;
+            --accent: #ffd1e6;
+        }
 
-<title>Dành cho Gia Hân 🌸</title>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+        }
 
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:"Segoe UI",sans-serif;
-}
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, #faf7ff 0%, #f7fbff 100%);
+            transition: background 800ms ease;
+            overflow: hidden;
+        }
 
-body{
-    overflow:hidden;
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:linear-gradient(135deg,#ffd6e7,#ffeaf4,#fff7fb);
-}
+        /* Invitation card (pink) */
+        .invite {
+            background: linear-gradient(180deg, var(--pink), #ebcfdb);
+            color: #40162a;
+            border-radius: 18px;
+            padding: 28px 26px;
+            box-shadow: 0 10px 30px rgba(18, 12, 20, 0.12);
+            max-width: 420px;
+            text-align: center;
+            transform-origin: center;
+            transition: transform 600ms ease, opacity 600ms ease;
+        }
 
-.card{
-    width:85%;
-    max-width:520px;
-    background:rgba(255,255,255,.75);
-    backdrop-filter:blur(10px);
-    border-radius:25px;
-    padding:40px;
-    text-align:center;
-    box-shadow:0 15px 35px rgba(255,105,180,.25);
-    animation:float 3s ease-in-out infinite;
-}
+        .invite h1 {
+            margin: 0 0 8px;
+            font-size: 1.4rem;
+            letter-spacing: 0.2px;
+        }
 
-h1{
-    color:#ff4f8b;
-    font-size:2rem;
-    margin-bottom:20px;
-}
+        .invite p {
+            margin: 0 0 18px;
+            color: #5a2436;
+        }
 
-p{
-    color:#d63384;
-    font-size:1.4rem;
-    line-height:1.8;
-    font-weight:600;
-}
+        .invite .cta {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0.6)100%);
+            color: #b22b61;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(178, 43, 97, 0.18);
+            user-select: none;
+        }
 
-.heart{
-    position:absolute;
-    animation:fall linear forwards;
-    user-select:none;
-}
+        .invite.opening {
+            transform: scale(.9) translateY(-8px);
+            opacity: 0;
+            pointer-events: none;
+        }
 
-.sparkle{
-    position:absolute;
-    color:#ffb6d9;
-    animation:twinkle 2s infinite;
-}
+        /* hearts animation container */
+        .hearts {
+            position: fixed;
+            left: 0;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+        }
 
-button{
-    margin-top:30px;
-    border:none;
-    padding:14px 26px;
-    border-radius:50px;
-    background:#ff6aa9;
-    color:white;
-    font-size:17px;
-    cursor:pointer;
-    transition:.3s;
-}
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: floatUp 2600ms linear forwards;
+            will-change: transform, opacity;
+            filter: drop-shadow(0 4px 8px rgba(255, 60, 140, 0.12));
+            transform-origin: center;
+        }
 
-button:hover{
-    transform:scale(1.08);
-    background:#ff4f8b;
-}
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(.8) rotate(-10deg);
+            }
 
-@keyframes float{
-    0%,100%{transform:translateY(0);}
-    50%{transform:translateY(-10px);}
-}
+            10% {
+                opacity: 1;
+                transform: translateY(-12px) scale(1) rotate(0deg);
+            }
 
-@keyframes fall{
-    from{
-        transform:translateY(-50px) rotate(0deg);
-        opacity:1;
-    }
-    to{
-        transform:translateY(110vh) rotate(360deg);
-        opacity:0;
-    }
-}
+            100% {
+                opacity: 0;
+                transform: translateY(-320px) scale(1.1) rotate(25deg);
+            }
+        }
 
-@keyframes twinkle{
-    0%,100%{
-        transform:scale(.6);
-        opacity:.3;
-    }
-    50%{
-        transform:scale(1.3);
-        opacity:1;
-    }
-}
-</style>
+        /* Night scene */
+        .night {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 700ms ease;
+        }
+
+        .night.show {
+            opacity: 1;
+            pointer-events: auto
+        }
+
+        .moon {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fffbea 0%, #fff5d6 20%, #f7e9b8 35%, #f1cf6e 60%, #e6b84a 100%);
+            box-shadow: 0 12px 40px rgba(12, 10, 24, 0.4), inset -12px -8px 30px rgba(0, 0, 0, 0.06);
+            position: relative;
+            margin-bottom: 20px;
+            transform: translateY(-20px);
+            animation: moon-bob 4000ms ease-in-out infinite;
+        }
+
+        @keyframes moon-bob {
+
+            0%,
+            100% {
+                transform: translateY(-20px)
+            }
+
+            50% {
+                transform: translateY(-8px)
+            }
+        }
+
+        .crater {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.06);
+            border-radius: 50%;
+        }
+
+        .c1 {
+            width: 26px;
+            height: 20px;
+            left: 22px;
+            top: 20px;
+            transform: rotate(-8deg)
+        }
+
+        .c2 {
+            width: 32px;
+            height: 22px;
+            right: 26px;
+            top: 34px
+        }
+
+        .c3 {
+            width: 18px;
+            height: 14px;
+            left: 46px;
+            bottom: 22px
+        }
+
+        .stars {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, #fff 0%, #ffe8a8 60%);
+            opacity: 0.9;
+            transform: scale(0.9);
+            animation: twinkle 2500ms infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: .2;
+                transform: scale(.6)
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.1)
+            }
+
+            100% {
+                opacity: .3;
+                transform: scale(.7)
+            }
+        }
+
+        .goodnight {
+            color: #fff;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-top: 10px;
+            text-shadow: 0 6px 30px rgba(0, 0, 0, 0.6);
+            transform: translateY(18px);
+            opacity: 0;
+            transition: all 700ms ease 300ms;
+        }
+
+        .night.show .goodnight {
+            transform: translateY(0);
+            opacity: 1
+        }
+
+        .sub {
+            color: rgba(255, 255, 255, 0.85);
+            margin-top: 8px;
+            font-weight: 500;
+            font-size: 1rem;
+            opacity: .9;
+        }
+
+        /* small responsiveness */
+        @media (max-width:420px) {
+            .invite {
+                margin: 14px;
+                padding: 20px;
+                border-radius: 14px
+            }
+        }
+    </style>
 </head>
 
 <body>
+    <div class="invite" id="invite">
+        <h1>You're Invited</h1>
+        <p>This is a little invitation to a special moment. Click below to open it.</p>
+        <div class="cta" id="openBtn" role="button" tabindex="0">Click here to open</div>
+    </div>
 
-<div class="card">
-    <h1>🌸 Gia Hân 🌸</h1>
+    <div class="hearts" id="hearts"></div>
 
-    <p>
-        Vui lên nha,<br>
-        đừng buồn nữa nè🌷
-    </p>
+    <div class="night" id="night">
+        <div class="stars" id="stars"></div>
+        <div class="moon" aria-hidden="true">
+            <div class="crater c1"></div>
+            <div class="crater c2"></div>
+            <div class="crater c3"></div>
+        </div>
+        <div class="goodnight" id="goodnight">Good night ✨🌙</div>
+        <div class="sub">Sweet dreams — see you in the morning 💫</div>
+    </div>
 
-    <button onclick="burst()">Nhấn thử nè ✨</button>
-</div>
+    <script>
+        const openBtn = document.getElementById('openBtn');
+        const invite = document.getElementById('invite');
+        const hearts = document.getElementById('hearts');
+        const night = document.getElementById('night');
+        const starsWrap = document.getElementById('stars');
 
-<script>
+        function spawnHearts(count = 18) {
+            const emojis = ['😴', '🌙', '💤', '🧸', '✨'];
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'heart';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                const size = 12 + Math.random() * 24;
+                el.style.fontSize = size + 'px';
+                el.style.left = (10 + Math.random() * 80) + '%';
+                el.style.bottom = (10 + Math.random() * 10) + 'px';
+                el.style.animationDelay = (Math.random() * 700) + 'ms';
+                el.style.opacity = 0;
+                hearts.appendChild(el);
+                // remove after animation
+                setTimeout(() => el.remove(), 3200);
+            }
+        }
 
-function createHeart(){
+        function makeStars(n = 28) {
+            starsWrap.innerHTML = '';
+            for (let i = 0; i < n; i++) {
+                const s = document.createElement('div');
+                s.className = 'star';
+                const left = Math.random() * 100;
+                const top = Math.random() * 65;
+                const size = 3 + Math.random() * 6;
+                s.style.left = left + '%';
+                s.style.top = top + '%';
+                s.style.width = s.style.height = size + 'px';
+                s.style.opacity = 0.2 + Math.random() * 0.9;
+                s.style.animationDuration = 1500 + Math.random() * 3000 + 'ms';
+                s.style.animationDelay = Math.random() * 1200 + 'ms';
+                starsWrap.appendChild(s);
+            }
+        }
 
-    const heart=document.createElement("div");
-    heart.className="heart";
+        function toNightScene() {
+            document.body.style.background = 'linear-gradient(180deg,#020617,#071026)';
+            night.classList.add('show');
+            makeStars(36);
+        }
 
-    const icons=[
-        "🌸",
-        "🌷",
-        "🌸",
-    ];
+        function startSequence() {
+            invite.classList.add('opening');
+            // small delay to spawn hearts and show background change
+            setTimeout(() => {
+                spawnHearts(22);
+                // maybe spawn a second wave
+                setTimeout(() => spawnHearts(16), 450);
+            }, 140);
+            // after hearts finish, show night
+            setTimeout(() => toNightScene(), 1800);
+        }
 
-    heart.innerHTML=icons[Math.floor(Math.random()*icons.length)];
-
-    heart.style.left=Math.random()*100+"vw";
-    heart.style.fontSize=(18+Math.random()*20)+"px";
-    heart.style.animationDuration=(5+Math.random()*4)+"s";
-
-    document.body.appendChild(heart);
-
-    setTimeout(()=>{
-        heart.remove();
-    },9000);
-
-}
-
-setInterval(createHeart,700);
-
-for(let i=0;i<35;i++){
-
-    const s=document.createElement("div");
-    s.className="sparkle";
-
-    s.style.left=Math.random()*100+"vw";
-    s.style.top=Math.random()*100+"vh";
-    s.style.fontSize=(10+Math.random()*20)+"px";
-
-    document.body.appendChild(s);
-
-}
-
-function burst(){
-
-    for(let i=0;i<25;i++){
-
-        setTimeout(createHeart,i*35);
-
-    }
-
-    alert("Hi vọng Gia Hân sẽ thấy vui hơn một chút nha 😊");
-
-}
-
-</script>
-
+        openBtn.addEventListener('click', startSequence);
+        openBtn.addEventListener('keypress', (e) => { if (e.key === 'Enter' || e.key === ' ') startSequence(); });
+    </script>
 </body>
+
 </html>
